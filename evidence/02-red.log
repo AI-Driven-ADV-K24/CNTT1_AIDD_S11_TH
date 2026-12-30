@@ -1,0 +1,293 @@
+$ npm test
+(Pha RED: chạy bộ test sinh từ SPEC.md trên src/app.js gốc của starter-kit)
+Exit code: 1
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên
+ok 1 - đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên
+  ---
+  duration_ms: 37.7168
+  type: 'test'
+  ...
+# Subtest: hai lịch liền kề được nhận
+ok 2 - hai lịch liền kề được nhận
+  ---
+  duration_ms: 11.7963
+  type: 'test'
+  ...
+# Subtest: Lô 1: Validation dữ liệu và khung giờ đặt phòng
+    # Subtest: S1.1: từ chối JSON lỗi cú pháp và không làm sập máy chủ
+    not ok 1 - S1.1: từ chối JSON lỗi cú pháp và không làm sập máy chủ
+      ---
+      duration_ms: 5.5697
+      type: 'test'
+      location: 'D:\\AIDriven\\S11-TH\\tests\\booking.test.js:23:3'
+      failureType: 'unhandledRejection'
+      error: "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+      code: 'ERR_TEST_FAILURE'
+      name: 'SyntaxError'
+      stack: |-
+        JSON.parse (<anonymous>)
+        Server.<anonymous> (file:///D:/AIDriven/S11-TH/src/app.js:20:47)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      ...
+    # Subtest: S1.1: từ chối khi thiếu trường bắt buộc hoặc tên phòng rỗng
+    not ok 2 - S1.1: từ chối khi thiếu trường bắt buộc hoặc tên phòng rỗng
+      ---
+      duration_ms: 6.5338
+      type: 'test'
+      location: 'D:\\AIDriven\\S11-TH\\tests\\booking.test.js:36:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Kỳ vọng 400 cho payload: {"date":"2030-01-16","start":"09:00","end":"10:00"}
+        
+        201 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 201
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/AIDriven/S11-TH/tests/booking.test.js:49:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: S1.1: từ chối ngày hoặc giờ sai định dạng / không tồn tại trong lịch
+    not ok 3 - S1.1: từ chối ngày hoặc giờ sai định dạng / không tồn tại trong lịch
+      ---
+      duration_ms: 5.9166
+      type: 'test'
+      location: 'D:\\AIDriven\\S11-TH\\tests\\booking.test.js:55:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Kỳ vọng 400 cho 2030-02-29 09:00-10:00
+        
+        201 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 201
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/AIDriven/S11-TH/tests/booking.test.js:69:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: S1.2: từ chối khi giờ bắt đầu bằng hoặc sau giờ kết thúc (start >= end)
+    not ok 4 - S1.2: từ chối khi giờ bắt đầu bằng hoặc sau giờ kết thúc (start >= end)
+      ---
+      duration_ms: 6.0756
+      type: 'test'
+      location: 'D:\\AIDriven\\S11-TH\\tests\\booking.test.js:75:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        201 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 201
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/AIDriven/S11-TH/tests/booking.test.js:78:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: S1.3: từ chối đặt lịch trong quá khứ so với đồng hồ now
+    not ok 5 - S1.3: từ chối đặt lịch trong quá khứ so với đồng hồ now
+      ---
+      duration_ms: 6.0231
+      type: 'test'
+      location: 'D:\\AIDriven\\S11-TH\\tests\\booking.test.js:88:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        201 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 201
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/AIDriven/S11-TH/tests/booking.test.js:92:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: S1.4: cho phép đặt lịch bắt đầu đúng thời điểm hiện tại now
+    ok 6 - S1.4: cho phép đặt lịch bắt đầu đúng thời điểm hiện tại now
+      ---
+      duration_ms: 6.3503
+      type: 'test'
+      ...
+    1..6
+not ok 3 - Lô 1: Validation dữ liệu và khung giờ đặt phòng
+  ---
+  duration_ms: 36.9764
+  type: 'suite'
+  location: 'D:\\AIDriven\\S11-TH\\tests\\booking.test.js:22:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Lô 2: Xung đột lịch, đa phòng và đặt lại khung giờ đã hủy
+    # Subtest: S2.3: cho phép đặt cùng khung giờ ở hai phòng khác nhau
+    ok 1 - S2.3: cho phép đặt cùng khung giờ ở hai phòng khác nhau
+      ---
+      duration_ms: 8.9197
+      type: 'test'
+      ...
+    # Subtest: S2.4: cho phép đặt cùng phòng, cùng khung giờ ở hai ngày khác nhau
+    ok 2 - S2.4: cho phép đặt cùng phòng, cùng khung giờ ở hai ngày khác nhau
+      ---
+      duration_ms: 7.3057
+      type: 'test'
+      ...
+    # Subtest: S2.5: cho phép đặt lại khung giờ sau khi lịch cũ đã hủy
+    ok 3 - S2.5: cho phép đặt lại khung giờ sau khi lịch cũ đã hủy
+      ---
+      duration_ms: 8.5844
+      type: 'test'
+      ...
+    1..3
+ok 4 - Lô 2: Xung đột lịch, đa phòng và đặt lại khung giờ đã hủy
+  ---
+  duration_ms: 25.0473
+  type: 'suite'
+  ...
+# Subtest: Lô 3: Quy tắc hủy lịch theo đồng hồ now
+    # Subtest: S3.1: trả về 404 khi hủy lịch không tồn tại
+    ok 1 - S3.1: trả về 404 khi hủy lịch không tồn tại
+      ---
+      duration_ms: 4.1882
+      type: 'test'
+      ...
+    # Subtest: S3.2: từ chối hủy lại lịch đã ở trạng thái Đã hủy
+    not ok 2 - S3.2: từ chối hủy lại lịch đã ở trạng thái Đã hủy
+      ---
+      duration_ms: 5.1246
+      type: 'test'
+      location: 'D:\\AIDriven\\S11-TH\\tests\\booking.test.js:161:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/AIDriven/S11-TH/tests/booking.test.js:167:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: S3.3: từ chối hủy lịch đã bắt đầu hoặc đã kết thúc
+    not ok 3 - S3.3: từ chối hủy lịch đã bắt đầu hoặc đã kết thúc
+      ---
+      duration_ms: 5.3687
+      type: 'test'
+      location: 'D:\\AIDriven\\S11-TH\\tests\\booking.test.js:172:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/AIDriven/S11-TH/tests/booking.test.js:180:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: S3.4: từ chối hủy khi còn dưới 2 giờ trước giờ bắt đầu (biên 119 phút)
+    not ok 4 - S3.4: từ chối hủy khi còn dưới 2 giờ trước giờ bắt đầu (biên 119 phút)
+      ---
+      duration_ms: 5.5579
+      type: 'test'
+      location: 'D:\\AIDriven\\S11-TH\\tests\\booking.test.js:192:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/AIDriven/S11-TH/tests/booking.test.js:199:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: S3.5: cho phép hủy khi còn đúng 2 giờ trước giờ bắt đầu (biên 120 phút)
+    ok 5 - S3.5: cho phép hủy khi còn đúng 2 giờ trước giờ bắt đầu (biên 120 phút)
+      ---
+      duration_ms: 5.7494
+      type: 'test'
+      ...
+    # Subtest: S3.6: tính đúng mốc 2 giờ khi vắt qua nửa đêm (qua ngày)
+    not ok 6 - S3.6: tính đúng mốc 2 giờ khi vắt qua nửa đêm (qua ngày)
+      ---
+      duration_ms: 8.8069
+      type: 'test'
+      location: 'D:\\AIDriven\\S11-TH\\tests\\booking.test.js:216:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/AIDriven/S11-TH/tests/booking.test.js:232:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 5 - Lô 3: Quy tắc hủy lịch theo đồng hồ now
+  ---
+  duration_ms: 35.2575
+  type: 'suite'
+  location: 'D:\\AIDriven\\S11-TH\\tests\\booking.test.js:153:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..5
+# tests 17
+# suites 3
+# pass 8
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 233.9984

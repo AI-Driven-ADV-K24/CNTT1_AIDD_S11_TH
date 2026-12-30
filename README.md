@@ -22,18 +22,29 @@ Bài thực hành áp dụng trọn vẹn 5 chủ đề của buổi học Sessi
 ## Cấu trúc dự án
 
 ```text
-├── SPEC.md                 # Đặc tả nghiệp vụ chuẩn (S1.1 – S3.6)
+├── SPEC.md                          # Đặc tả nghiệp vụ chuẩn (S1.1 – S3.6)
+├── EVIDENCE.md                      # Báo cáo bằng chứng TDD đầy đủ cho 5 nhóm (ma trận truy vết, coverage, chống lỗi Agent)
+├── evidence/
+│   ├── 01-baseline.log              # Log gốc starter-kit (2/2 pass)
+│   ├── 02-red.log                   # Log pha Red (8/17 pass, 9 fail)
+│   ├── 03-green-batch1.log          # Log sau Lô 1 (13/17 pass, 4 fail)
+│   ├── 04-green-full.log            # Log đủ 3 lô Green (17/17 pass)
+│   └── 05-refactor-coverage.log     # Log sau Refactor + báo cáo coverage (99.58% line)
 ├── src/
-│   ├── app.js              # Lớp HTTP adapter (createApp)
-│   ├── booking-service.js  # Quy tắc nghiệp vụ đặt & hủy phòng
-│   └── time.js             # Kiểm tra ngày/giờ dương lịch và tính chênh lệch phút (UTC)
+│   ├── app.js                       # Lớp HTTP adapter (createApp)
+│   ├── booking-service.js           # Quy tắc nghiệp vụ đặt & hủy phòng
+│   └── time.js                      # Kiểm tra ngày/giờ dương lịch và tính chênh lệch phút (UTC)
 └── tests/
-    ├── helper.js           # Khởi tạo server cô lập + đồng hồ giả lập setNow()
-    └── booking.test.js     # 17 test (2 test gốc + 15 test từ SPEC.md)
+    ├── helper.js                    # Khởi tạo server cô lập + đồng hồ giả lập setNow()
+    └── booking.test.js              # 17 test (2 test gốc + 15 test từ SPEC.md)
 ```
 
-## Chạy kiểm thử
+## Chạy kiểm thử & xem bằng chứng
 
 ```bash
 npm test
+node --test --experimental-test-coverage
 ```
+
+Xem chi tiết bằng chứng từng giai đoạn tại [`EVIDENCE.md`](EVIDENCE.md).
+

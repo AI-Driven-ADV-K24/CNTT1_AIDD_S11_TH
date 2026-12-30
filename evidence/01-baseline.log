@@ -1,0 +1,29 @@
+$ npm test
+(Starter-kit commit: ceecc50 - "Dự án mẫu")
+Exit code: 0
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên
+ok 1 - đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên
+  ---
+  duration_ms: 37.751
+  type: 'test'
+  ...
+# Subtest: hai lịch liền kề được nhận
+ok 2 - hai lịch liền kề được nhận
+  ---
+  duration_ms: 12.1442
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 160.2068
