@@ -1,8 +1,17 @@
 import http from 'node:http';
+import { createBookingService } from './booking-service.js';
+
+const CANCEL_ROUTE_RE = /^\/bookings\/(\d+)\/cancel$/;
+
+async function readJsonBody(req) {
+  let raw = '';
+  for await (const chunk of req) raw += chunk;
+  return JSON.parse(raw);
+}
 
 // now: hàm trả về thời điểm hiện tại, dạng 'YYYY-MM-DDTHH:MM'
 export function createApp({ now }) {
-  const bookings = [];
+  const service = createBookingService({ now });
 
   return http.createServer(async (req, res) => {
     const send = (status, body) => {
@@ -11,28 +20,24 @@ export function createApp({ now }) {
     };
 
     if (req.method === 'GET' && req.url === '/bookings') {
-      return send(200, bookings);
+      return send(200, service.list());
     }
 
     if (req.method === 'POST' && req.url === '/bookings') {
-      let raw = '';
-      for await (const chunk of req) raw += chunk;
-      const { room, date, start, end } = JSON.parse(raw);
-      const clash = bookings.some((b) =>
-        b.status === 'Đã đặt' && b.room === room && b.date === date &&
-        start < b.end && b.start < end);
-      if (clash) return send(409, { error: 'Phòng đã có lịch trong giờ này' });
-      const booking = { id: bookings.length + 1, room, date, start, end, status: 'Đã đặt' };
-      bookings.push(booking);
-      return send(201, booking);
+      let payload;
+      try {
+        payload = await readJsonBody(req);
+      } catch {
+        return send(400, { error: 'Dữ liệu JSON không hợp lệ' });
+      }
+      const result = service.book(payload);
+      return send(result.status, result.body);
     }
 
-    const cancel = req.url.match(/^\/bookings\/(\d+)\/cancel$/);
-    if (req.method === 'POST' && cancel) {
-      const booking = bookings.find((b) => b.id === Number(cancel[1]));
-      if (!booking) return send(404, { error: 'Không tìm thấy lịch' });
-      booking.status = 'Đã hủy';
-      return send(200, booking);
+    const cancelMatch = req.url.match(CANCEL_ROUTE_RE);
+    if (req.method === 'POST' && cancelMatch) {
+      const result = service.cancel(Number(cancelMatch[1]));
+      return send(result.status, result.body);
     }
 
     send(404, { error: 'Không có đường dẫn này' });
